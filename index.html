@@ -1,302 +1,594 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chronicle of Command | Visual Archives & Leadership Portfolio</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <!-- Tailwind Config for Custom Colors & Fonts -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            950: '#090e16',
-                            900: '#0c131d',
-                            850: '#101926',
-                            800: '#172233',
-                            700: '#26354a',
-                            600: '#354863'
-                        },
-                        gold: {
-                            400: '#e2c260',
-                            500: '#d4af37',
-                            600: '#c9a24b',
-                            700: '#9e7c2f'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Custom scrollbar & subtle utility styles */
+        :root {
+            --navy-950: #090e16;
+            --navy-900: #0c131d;
+            --navy-850: #101926;
+            --navy-800: #172233;
+            --navy-700: #26354a;
+            --gold-400: #e2c260;
+            --gold-500: #d4af37;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
         body {
-            background-color: #0c131d;
-            color: #f1f5f9;
-            font-family: 'Inter', system-ui, sans-serif;
-            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--navy-900), var(--navy-850), var(--navy-950));
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
 
-        /* Custom Range Slider Styling */
-        input[type="range"].gold-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 4px;
-            background: #26354a;
-            border-radius: 999px;
-            outline: none;
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(12, 19, 29, 0.97);
+            border-bottom: 1px solid rgba(38, 53, 74, 0.8);
+            backdrop-filter: blur(12px);
         }
-        input[type="range"].gold-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #d4af37;
-            cursor: pointer;
-            border: 2px solid #0c131d;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-            transition: transform 0.15s ease;
-        }
-        input[type="range"].gold-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
-        input[type="range"].gold-slider::-moz-range-thumb {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #d4af37;
-            cursor: pointer;
-            border: 2px solid #0c131d;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
-        }
-
-        /* Smooth image zoom transition */
-        .archive-card img {
-            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .archive-card:hover img {
-            transform: scale(1.04);
-        }
-
-        /* Active navigation underline */
-        .nav-tab {
+        .brand {
+            min-height: 112px;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 22px 64px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
         }
-        .nav-tab.active {
-            color: #d4af37;
+        .brand-lockup { display: flex; align-items: center; gap: 16px; }
+        .brand-mark {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 50%;
+            color: var(--gold-400);
+            font-family: Georgia, serif;
+            font-size: 26px;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
         }
-        .nav-tab.active::after {
-            content: '';
+        h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(20px, 3vw, 30px);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+        .add-photo {
             position: absolute;
-            bottom: -1px;
-            left: 0;
-            right: 0;
+            right: 32px;
+            top: 24px;
+            border: 1px solid var(--navy-700);
+            border-radius: 8px;
+            background: var(--navy-800);
+            color: var(--gold-400);
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+        .add-photo:hover { border-color: var(--gold-500); }
+
+        .nav {
+            border-top: 1px solid rgba(38, 53, 74, 0.6);
+            background: rgba(16, 25, 38, 0.82);
+        }
+        .nav-inner {
+            max-width: 1440px;
+            min-height: 48px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 14px 12px 12px;
+            font-size: 13px;
+        }
+        .nav-tab:hover, .nav-tab.active { color: var(--gold-400); }
+        .nav-tab.active { border-bottom-color: var(--gold-500); }
+        .search-wrap { display: flex; align-items: center; margin-left: 4px; }
+        .search-button {
+            border: 0;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 12px;
+            font-size: 13px;
+        }
+        .search-input {
+            width: 220px;
+            height: 34px;
+            margin-left: 4px;
+            border: 1px solid var(--navy-700);
+            border-radius: 8px;
+            background: var(--navy-900);
+            color: var(--text);
+            padding: 0 10px;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--gold-500); }
+
+        main {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 28px 32px 48px;
+        }
+        .timeline-card {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            gap: 28px;
+            align-items: center;
+            padding: 22px;
+            border: 1px solid var(--navy-700);
+            border-radius: 12px;
+            background: rgba(23, 34, 51, 0.95);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+        }
+        .portrait {
+            width: 112px;
+            height: 132px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #26354a, #090e16);
+            color: var(--gold-400);
+            font-family: Georgia, serif;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+        }
+        .timeline-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+        .timeline-heading h2 { margin: 0; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+        .timeline-heading span { color: var(--muted); font-size: 13px; }
+        .timeline-reset {
+            display: none;
+            margin-left: auto;
+            border: 0;
+            background: transparent;
+            color: var(--gold-400);
+            text-decoration: underline;
+            font-size: 11px;
+        }
+        .nodes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            position: relative;
+        }
+        .nodes::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            top: 7px;
             height: 2px;
-            background-color: #d4af37;
-            border-radius: 2px 2px 0 0;
+            background: var(--navy-700);
         }
-/* Subtle fade-in animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        .timeline-node {
+            position: relative;
+            z-index: 1;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            padding: 0;
         }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
+        .node-dot {
+            display: block;
+            width: 16px;
+            height: 16px;
+            margin-bottom: 8px;
+            border: 3px solid var(--navy-800);
+            border-radius: 50%;
+            background: var(--gold-500);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+        .node-date { display: block; font-size: 12px; font-weight: 700; }
+        .node-label { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+        .timeline-node:hover .node-label, .timeline-node.active .node-label { color: var(--gold-400); }
+
+        .filter-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding: 10px 14px;
+            border: 1px solid var(--navy-700);
+            border-radius: 8px;
+            background: rgba(23, 34, 51, 0.65);
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+        .clear-button { border: 0; background: transparent; color: var(--gold-400); font-size: 12px; font-weight: 700; }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+        .archive-card, .index-card {
+            min-height: 290px;
+            border: 1px solid var(--navy-700);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--navy-800);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+        .card-image {
+            height: 190px;
+            width: 100%;
+            object-fit: cover;
+            background: linear-gradient(145deg, #26354a 0%, #101926 55%, #090e16 100%);
+        }
+        .card-body { padding: 16px; }
+        .card-category { color: var(--gold-400); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+        .card-title { margin: 7px 0 5px; font-family: Georgia, serif; font-size: 17px; }
+        .card-meta { color: var(--muted); font-size: 12px; }
+        .index-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+            background: linear-gradient(145deg, var(--navy-800), var(--navy-900));
+        }
+        .index-card h3 { margin: 8px 0 14px; font-family: Georgia, serif; font-size: 22px; }
+        .index-card p { color: var(--muted); line-height: 1.6; font-size: 13px; }
+        .index-number { color: var(--gold-500); font-size: 11px; letter-spacing: 0.16em; }
+        .empty {
+            display: none;
+            margin-top: 22px;
+            padding: 48px 20px;
+            border: 1px dashed var(--navy-700);
+            border-radius: 12px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(4, 8, 14, 0.82);
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+            width: min(480px, 100%);
+            border: 1px solid var(--navy-700);
+            border-radius: 12px;
+            background: var(--navy-850);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            padding: 22px;
+        }
+        .modal h2 { margin: 0 0 18px; font-family: Georgia, serif; }
+        .form-grid { display: grid; gap: 12px; }
+        .form-grid label { display: grid; gap: 6px; color: #cbd5e1; font-size: 12px; }
+        .form-grid input, .form-grid select {
+            height: 40px;
+            width: 100%;
+            border: 1px solid var(--navy-700);
+            border-radius: 7px;
+            background: var(--navy-900);
+            color: var(--text);
+            padding: 0 10px;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+        .modal-actions button {
+            border: 1px solid var(--navy-700);
+            border-radius: 7px;
+            background: var(--navy-800);
+            color: var(--text);
+            padding: 9px 12px;
+        }
+        .modal-actions .primary { border-color: var(--gold-500); color: var(--gold-400); }
+
+        @media (max-width: 900px) {
+            .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .brand { padding-inline: 24px; }
+        }
+        @media (max-width: 620px) {
+            .brand { min-height: 138px; padding: 54px 16px 16px; }
+            .brand-lockup { gap: 10px; }
+            .brand-mark { width: 42px; height: 42px; font-size: 20px; }
+            .add-photo { right: 16px; top: 12px; }
+            .nav-inner { padding: 4px 8px; }
+            .search-wrap { width: 100%; justify-content: center; }
+            .search-input { width: min(220px, 58vw); }
+            main { padding: 18px 16px 36px; }
+            .timeline-card { grid-template-columns: 1fr; }
+            .portrait { width: 88px; height: 104px; }
+            .nodes { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+            .nodes::before { display: none; }
+            .archive-grid { grid-template-columns: 1fr; }
+            .timeline-heading { align-items: flex-start; flex-direction: column; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-gradient-to-b from-navy-900 via-navy-850 to-navy-950 text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-400">
-
-    <!-- ==================== TOP HEADER BAR ==================== -->
-    <header class="w-full border-b border-navy-700/80 bg-navy-900/95 backdrop-blur-md sticky top-0 z-30">
-        <!-- Brand / Emblem Section -->
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 flex flex-col items-center justify-center relative">
-            <!-- Subtle Add Photo Utility Button (Top Right on Desktop) -->
-            <button id="openAddPhotoBtn" class="mt-2 sm:mt-0 sm:absolute sm:right-8 sm:top-6 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-navy-700 hover:border-gold-500/50 text-xs font-medium text-gold-400 transition-all shadow-sm cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
-                </svg>
-                <span>Add Photo</span>
-            </button>
-
-            <div class="flex items-center gap-3.5 sm:gap-4">
-                <!-- Brass/Gold Shield & Laurel Emblem SVG -->
-                <div class="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_0_10px_rgba(212,175,55,0.25)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Outer Laurel Left -->
-                        <path d="M18 46C12 40 10 30 14 20M18 46C16 42 15 37 16 32M15 26C17 24 19 23 21 22" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/>
-                        <!-- Outer Laurel Right -->
-                        <path d="M46 46C52 40 54 30 50 20M46 46C48 42 49 37 48 32M49 26C47 24 45 23 43 22" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/>
-                        <!-- Central Shield -->
-                        <path d="M32 10L46 15V31C46 41.5 39.8 49.6 32 54C24.2 49.6 18 41.5 18 31V15L32 10Z" fill="#172233" stroke="#d4af37" stroke-width="2.2"/>
-                        <!-- Inner Shield Detail -->
-                        <path d="M32 14.5L42 18V30.5C42 38.5 37.3 44.8 32 48.2C26.7 44.8 22 38.5 22 30.5V18L32 14.5Z" stroke="#c9a24b" stroke-opacity="0.45" stroke-width="1"/>
-                        <!-- Command Star -->
-                        <path d="M32 21L34.47 26.01L40 26.82L36 30.72L36.94 36.22L32 33.62L27.06 36.22L28 30.72L24 26.82L29.53 26.01L32 21Z" fill="#d4af37"/>
-                    </svg>
-                </div>
-                <div class="text-left sm:text-center">
-                    <h1 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.12em] text-white uppercase leading-tight">
-                        Chronicle of Command
-                    </h1>
-                    <p class="text-xs sm:text-sm text-slate-400 tracking-wide font-light mt-0.5">
-                        Visual Archives &amp; Leadership Portfolio
-                    </p>
+<body>
+    <header class="header">
+        <div class="brand">
+            <button id="openAddPhotoBtn" class="add-photo" type="button">+ Add Photo</button>
+            <div class="brand-lockup">
+                <div class="brand-mark" aria-hidden="true">★</div>
+                <div>
+                    <h1>Chronicle of Command</h1>
+                    <p class="subtitle">Visual Archives &amp; Leadership Portfolio</p>
                 </div>
             </div>
         </div>
-
-        <!-- Navigation Bar -->
-        <nav class="border-t border-navy-700/60 bg-navy-850/80">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-5">
-                <button data-nav="All" class="nav-tab active flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
-                    <span>Timeline</span>
-                </button>
-                <button data-nav="Field Commands" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                    <span>Commands</span>
-                </button>
-                <button data-nav="Diplomatic Missions" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
-                    <span>Operations</span>
-                </button>
-                <button data-nav="Ceremonies" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
-                    <span>Decorations</span>
-                </button>
-                <button data-nav="Official Portraits" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-                    <span>Biography</span>
-                </button>
-
-                <!-- Search Archive Toggle & Input -->
-                <div class="relative flex items-center py-1.5">
-                    <button id="searchToggleBtn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-<span>Search Archive</span>
-                    </button>
-                    <input
-                        id="searchInput"
-                        type="text"
-                        placeholder="Search title, year, location..."
-                        class="hidden ml-1 w-44 sm:w-56 px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-700 focus:border-gold-500 text-xs text-slate-100 placeholder-slate-500 outline-none transition-all"
-                    >
+        <nav class="nav" aria-label="Archive categories">
+            <div class="nav-inner">
+                <button class="nav-tab active" data-category="All" type="button">Timeline</button>
+                <button class="nav-tab" data-category="Field Commands" type="button">Commands</button>
+                <button class="nav-tab" data-category="Diplomatic Missions" type="button">Operations</button>
+                <button class="nav-tab" data-category="Ceremonies" type="button">Decorations</button>
+                <button class="nav-tab" data-category="Official Portraits" type="button">Biography</button>
+                <div class="search-wrap">
+                    <button id="searchToggleBtn" class="search-button" type="button">Search Archive</button>
+                    <input id="searchInput" class="search-input" type="search" placeholder="Search title, year, location..." hidden>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-
-        <!-- ==================== CAREER TIMELINE BANNER CARD ==================== -->
-        <section class="bg-navy-800 border border-navy-700 rounded-xl p-4 sm:p-5 lg:p-6 shadow-lg">
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-5 lg:gap-7">
-                <!-- Left: Official Portrait Placeholder -->
-                <div class="shrink-0 relative group">
-                    <div class="w-20 h-24 sm:w-24 sm:h-28 rounded-lg overflow-hidden border border-gold-500/40 shadow-md bg-navy-900">
-                        <!-- TO CUSTOMIZE: Replace the src URL below with your own official portrait image -->
-                        <img
-                            id="commanderPortrait"
-                            src="https://placehold.co/300x360/172233/d4af37?text=OFFICIAL+PORTRAIT"
-                            alt="Commander Official Portrait"
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/300x360/172233/d4af37?text=PORTRAIT'"
-                        >
-                    </div>
+    <main>
+        <section class="timeline-card" aria-label="Career timeline">
+            <div class="portrait">OFFICIAL<br>PORTRAIT</div>
+            <div>
+                <div class="timeline-heading">
+                    <h2>Commander — Chronicle of Command</h2>
+                    <span>• Visual Archive &amp; Service Milestones</span>
+                    <button id="resetTimelineBtn" class="timeline-reset" type="button">Show All Eras</button>
                 </div>
-
-                <!-- Right: Commander Name & Interactive Horizontal Timeline -->
-                <div class="flex-1 w-full">
-                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-                        <h2 class="text-base sm:text-lg lg:text-xl font-semibold tracking-wider text-white uppercase">
-                            Commander — Chronicle of Command
-                        </h2>
-                        <span class="text-xs sm:text-sm text-slate-400">
-                            &bull; Visual Archive &amp; Service Milestones
-                        </span>
-                        <button id="resetTimelineBtn" class="hidden ml-auto text-[11px] font-medium text-gold-400 hover:text-gold-300 underline underline-offset-2 cursor-pointer">
-                            Show All Eras
-                        </button>
-                    </div>
-
-                    <!-- Interactive Horizontal Timeline Bar -->
-                    <div class="relative pt-2">
-                        <!-- Track Line -->
-                        <div class="hidden sm:block absolute top-[13px] left-2 right-2 h-[2px] bg-navy-700 rounded-full">
-                            <div id="timelineProgressBar" class="h-full bg-gold-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
-                        </div>
-
-                        <!-- Milestone Nodes Grid -->
-                        <div id="timelineNodes" class="grid grid-cols-2 sm:grid-cols-4 gap-4 relative z-10">
-                            <!-- Milestone 1 -->
-                            <button data-min-year="2018" data-max-year="2020" class="timeline-node group text-left cursor-pointer focus:outline-none">
-                                <div class="flex items-center gap-2 mb-1.5">
-                                    <span class="node-dot w-3.5 h-3.5 rounded-full bg-gold-500 border-2 border-navy-800 shadow-[0_0_8px_rgba(212,175,55,0.6)] transition-transform group-hover:scale-125"></span>
-<span class="sm:hidden text-xs font-semibold text-gold-400">2018–2020</span>
-                                </div>
-                                <div class="hidden sm:block text-xs font-semibold text-slate-100 group-hover:text-gold-400 transition-colors">2018–2020:</div>
-                                <div class="text-[11px] sm:text-xs text-slate-400 leading-snug">Early Field Command</div>
-                            </button>
-
-                            <!-- Milestone 2 -->
-                            <button data-min-year="2020" data-max-year="2022" class="timeline-node group text-left cursor-pointer focus:outline-none">
-                                <div class="flex items-center gap-2 mb-1.5">
-                                    <span class="node-dot w-3.5 h-3.5 rounded-full bg-gold-500 border-2 border-navy-800 shadow-[0_0_8px_rgba(212,175,55,0.6)] transition-transform group-hover:scale-125"></span>
-                                    <span class="sm:hidden text-xs font-semibold text-gold-400">2020–2022</span>
-                                </div>
-                                <div class="hidden sm:block text-xs font-semibold text-slate-100 group-hover:text-gold-400 transition-colors">2020–2022:</div>
-                                <div class="text-[11px] sm:text-xs text-slate-400 leading-snug">Joint Task Force</div>
-                            </button>
-
-                            <!-- Milestone 3 -->
-                            <button data-min-year="2022" data-max-year="2024" class="timeline-node group text-left cursor-pointer focus:outline-none">
-                                <div class="flex items-center gap-2 mb-1.5">
-                                    <span class="node-dot w-3.5 h-3.5 rounded-full bg-gold-500 border-2 border-navy-800 shadow-[0_0_8px_rgba(212,175,55,0.6)] transition-transform group-hover:scale-125"></span>
-                                    <span class="sm:hidden text-xs font-semibold text-gold-400">2022–2024</span>
-                                </div>
-                                <div class="hidden sm:block text-xs font-semibold text-slate-100 group-hover:text-gold-400 transition-colors">2022–2024:</div>
-                                <div class="text-[11px] sm:text-xs text-slate-400 leading-snug">Regional Command &amp; Coalition</div>
-                            </button>
-
-                            <!-- Milestone 4 -->
-                            <button data-min-year="2024" data-max-year="2026" class="timeline-node group text-left cursor-pointer focus:outline-none">
-                                <div class="flex items-center gap-2 mb-1.5">
-                                    <span class="node-dot w-3.5 h-3.5 rounded-full bg-gold-500 border-2 border-navy-800 shadow-[0_0_8px_rgba(212,175,55,0.6)] transition-transform group-hover:scale-125"></span>
-                                    <span class="sm:hidden text-xs font-semibold text-gold-400">2024–Present</span>
-                                </div>
-                                <div class="hidden sm:block text-xs font-semibold text-slate-100 group-hover:text-gold-400 transition-colors">2024–Present:</div>
-                                <div class="text-[11px] sm:text-xs text-slate-400 leading-snug">Strategic Advisory</div>
-                            </button>
-                        </div>
-                    </div>
+                <div class="nodes" id="timelineNodes">
+                    <button class="timeline-node" type="button" data-min-year="2018" data-max-year="2020">
+                        <span class="node-dot"></span>
+                        <span class="node-date">2018–2020</span>
+                        <span class="node-label">Early Field Command</span>
+                    </button>
+                    <button class="timeline-node" type="button" data-min-year="2020" data-max-year="2022">
+                        <span class="node-dot"></span>
+                        <span class="node-date">2020–2022</span>
+                        <span class="node-label">Joint Task Force</span>
+                    </button>
+                    <button class="timeline-node" type="button" data-min-year="2022" data-max-year="2024">
+                        <span class="node-dot"></span>
+                        <span class="node-date">2022–2024</span>
+                        <span class="node-label">Regional Command &amp; Coalition</span>
+                    </button>
+                    <button class="timeline-node" type="button" data-min-year="2024" data-max-year="2026">
+                        <span class="node-dot"></span>
+                        <span class="node-date">2024–Present</span>
+                        <span class="node-label">Strategic Advisory</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Active Filter Status Bar (Hidden when no filters active) -->
-        <div id="filterStatusBar" class="hidden flex items-center justify-between px-4 py-2 rounded-lg bg-navy-800/60 border border-navy-700 text-xs text-slate-300">
+        <div id="filterStatusBar" class="filter-bar" role="status">
             <span id="filterStatusText">Showing all records</span>
-            <button id="clearAllFiltersBtn" class="text-gold-400 hover:text-gold-300 font-medium cursor-pointer">Reset Filters</button>
+            <button id="clearAllFiltersBtn" class="clear-button" type="button">Reset Filters</button>
         </div>
-<!-- ==================== MAIN 4-COLUMN PHOTO ARCHIVE GRID ==================== -->
-        <section id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Photo Cards & the 'Command Portfolio Index' Filter Card are dynamically rendered here by JS -->
-        </section>
 
-        <!-- Empty State (Shown when search/filters match 0 pho
+        <section id="archiveGrid" class="archive-grid" aria-live="polite"></section>
+        <div id="emptyState" class="empty">No records match the current filters.</div>
+    </main>
+
+    <div id="addPhotoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addPhotoTitle">
+        <div class="modal">
+            <h2 id="addPhotoTitle">Add an archive photo</h2>
+            <form id="addPhotoForm">
+                <div class="form-grid">
+                    <label>Title
+                        <input id="photoTitle" name="title" required placeholder="Event or portrait title">
+                    </label>
+                    <label>Category
+                        <select id="photoCategory" name="category">
+                            <option>Field Commands</option>
+                            <option>Diplomatic Missions</option>
+                            <option>Ceremonies</option>
+                            <option>Official Portraits</option>
+                        </select>
+                    </label>
+                    <label>Year
+                        <input id="photoYear" name="year" type="number" min="1900" max="2100" value="2026" required>
+                    </label>
+                    <label>Location
+                        <input id="photoLocation" name="location" placeholder="City, region">
+                    </label>
+                    <label>Image
+                        <input id="photoFile" name="file" type="file" accept="image/*" required>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button id="closeModalBtn" type="button">Cancel</button>
+                    <button class="primary" type="submit">Add to Archive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const records = [
+            { title: "Field Command Briefing", category: "Field Commands", year: 2025, location: "North District", image: "" },
+            { title: "Coalition Leadership Summit", category: "Diplomatic Missions", year: 2024, location: "Regional Headquarters", image: "" },
+            { title: "Service Commendation Ceremony", category: "Ceremonies", year: 2023, location: "Command Hall", image: "" },
+            { title: "Official Command Portrait", category: "Official Portraits", year: 2026, location: "Central Office", image: "" },
+            { title: "Joint Task Force Operation", category: "Field Commands", year: 2021, location: "Forward Base", image: "" },
+            { title: "International Mission", category: "Diplomatic Missions", year: 2022, location: "New Assembly", image: "" },
+            { title: "Decorations and Honors", category: "Ceremonies", year: 2020, location: "National Center", image: "" },
+            { title: "Command Staff Portrait", category: "Official Portraits", year: 2019, location: "Western Command", image: "" }
+        ];
+
+        let activeCategory = "All";
+        let yearRange = null;
+        let searchTerm = "";
+
+        const archiveGrid = document.getElementById("archiveGrid");
+        const emptyState = document.getElementById("emptyState");
+        const filterStatusBar = document.getElementById("filterStatusBar");
+        const filterStatusText = document.getElementById("filterStatusText");
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+            })[character]);
+        }
+
+        function render() {
+            const filtered = records.filter(record => {
+                const categoryMatches = activeCategory === "All" || record.category === activeCategory;
+                const yearMatches = !yearRange || (record.year >= yearRange.min && record.year <= yearRange.max);
+                const haystack = `${record.title} ${record.year} ${record.location} ${record.category}`.toLowerCase();
+                return categoryMatches && yearMatches && haystack.includes(searchTerm);
+            });
+
+            const cards = filtered.map((record, index) => `
+                <article class="archive-card">
+                    ${record.image
+                        ? `<img class="card-image" src="${record.image}" alt="${escapeHtml(record.title)}">`
+                        : `<div class="card-image" aria-label="${escapeHtml(record.title)}"></div>`}
+                    <div class="card-body">
+                        <div class="card-category">${escapeHtml(record.category)}</div>
+                        <h3 class="card-title">${escapeHtml(record.title)}</h3>
+                        <div class="card-meta">${escapeHtml(record.year)} • ${escapeHtml(record.location)}</div>
+                    </div>
+                </article>
+            `).join("");
+
+            archiveGrid.innerHTML = `
+                ${cards}
+                <article class="index-card">
+                    <div>
+                        <span class="index-number">COMMAND PORTFOLIO INDEX</span>
+                        <h3>Archive Records</h3>
+                        <p>${filtered.length} records currently displayed across leadership, operations, ceremonies, and official portraits.</p>
+                    </div>
+                    <button id="archiveAddButton" class="clear-button" type="button">+ Add a record</button>
+                </article>
+            `;
+            emptyState.style.display = filtered.length ? "none" : "block";
+
+            const isFiltered = activeCategory !== "All" || yearRange !== null || searchTerm !== "";
+            filterStatusBar.style.display = isFiltered ? "flex" : "none";
+            if (isFiltered) {
+                const parts = [];
+                if (activeCategory !== "All") parts.push(activeCategory);
+                if (yearRange) parts.push(`${yearRange.min}–${yearRange.max}`);
+                if (searchTerm) parts.push(`matching "${searchTerm}"`);
+                filterStatusText.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "record" : "records"}${parts.length ? ": " + parts.join(", ") : ""}`;
+            }
+
+            document.getElementById("archiveAddButton").addEventListener("click", openModal);
+        }
+
+        function clearFilters() {
+            activeCategory = "All";
+            yearRange = null;
+            searchTerm = "";
+            document.getElementById("searchInput").value = "";
+            document.querySelectorAll(".nav-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.category === "All"));
+            document.querySelectorAll(".timeline-node").forEach(node => node.classList.remove("active"));
+            document.getElementById("resetTimelineBtn").style.display = "none";
+            render();
+        }
+
+        document.querySelectorAll(".nav-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                activeCategory = tab.dataset.category;
+                document.querySelectorAll(".nav-tab").forEach(item => item.classList.toggle("active", item === tab));
+                render();
+            });
+        });
+
+        document.querySelectorAll(".timeline-node").forEach(node => {
+            node.addEventListener("click", () => {
+                yearRange = {
+                    min: Number(node.dataset.minYear),
+                    max: Number(node.dataset.maxYear)
+                };
+                document.querySelectorAll(".timeline-node").forEach(item => item.classList.toggle("active", item === node));
+                document.getElementById("resetTimelineBtn").style.display = "block";
+                render();
+            });
+        });
+
+        document.getElementById("resetTimelineBtn").addEventListener("click", clearFilters);
+        document.getElementById("clearAllFiltersBtn").addEventListener("click", clearFilters);
+
+        const searchInput = document.getElementById("searchInput");
+        document.getElementById("searchToggleBtn").addEventListener("click", () => {
+            searchInput.hidden = !searchInput.hidden;
+            if (!searchInput.hidden) searchInput.focus();
+        });
+        searchInput.addEventListener("input", () => {
+            searchTerm = searchInput.value.trim().toLowerCase();
+            render();
+        });
+
+        const modal = document.getElementById("addPhotoModal");
+        const photoForm = document.getElementById("addPhotoForm");
+
+        function openModal() {
+            modal.classList.add("open");
+            document.getElementById("photoTitle").focus();
+        }
+        function closeModal() {
+            modal.classList.remove("open");
+            photoForm.reset();
+            document.getElementById("photoYear").value = "2026";
+        }
+
+        document.getElementById("openAddPhotoBtn").addEventListener("click", openModal);
+        document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+        modal.addEventListener("click", event => {
+            if (event.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+        });
+        photoForm.addEventListener("submit", event => {
+            event.preventDefault();
+            const title = document.getElementById("photoTitle").value.trim();
+            const category = document.getElementById("photoCategory").value;
+            const year = Number(document.getElementById("photoYear").value);
+            const location = document.getElementById("photoLocation").value.trim() || "Location not specified";
+            const file = document.getElementById("photoFile").files[0];
+            if (!title || !file) return;
+
+            const reader = new FileReader();
+            reader.addEventListener("load", () => {
+                records.unshift({ title, category, year, location, image: reader.result });
+                closeModal();
+                render();
+            });
+            reader.readAsDataURL(file);
+        });
+
+        render();
+    </script>
+</body>
+</html>
