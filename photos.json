@@ -1,20 +1,236 @@
 [
   {
-    "id": 1,
-    "year": 2012,
-    "title": "2012 - Field Readiness Briefing",
-    "description": "Early field leadership and tactical orientation.",
-    "location": "Forward Training Sector",
+    "id": 9,
+    "year": 2026,
+    "title": "2026 - Photo 1",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
     "category": "Field Commands",
-    "image": "images/2012-briefing.jpg"
+    "image": "images/photo_1_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 10,
+    "year": 2026,
+    "title": "2026 - Photo 1",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_1_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 1,
+    "year": 2026,
+    "title": "2026 - Photo 10",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_10_2026-12-29_13-31-17.jpg"
   },
   {
     "id": 2,
-    "year": 2015,
-    "title": "2015 - Formal Inspection Parade",
-    "description": "Ceremonial dress inspection.",
-    "location": "Central Parade Ground",
-    "category": "Ceremonies",
-    "image": "images/2015-parade.jpg"
+    "year": 2026,
+    "title": "2026 - Photo 10",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_10_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 3,
+    "year": 2026,
+    "title": "2026 - Photo 11",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_11_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 4,
+    "year": 2026,
+    "title": "2026 - Photo 11",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_11_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 5,
+    "year": 2026,
+    "title": "2026 - Photo 12",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_12_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 6,
+    "year": 2026,
+    "title": "2026 - Photo 12",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_12_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 7,
+    "year": 2026,
+    "title": "2026 - Photo 13",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_13_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 8,
+    "year": 2026,
+    "title": "2026 - Photo 14",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_14_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 11,
+    "year": 2026,
+    "title": "2026 - Photo 2",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_2_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 12,
+    "year": 2026,
+    "title": "2026 - Photo 2",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_2_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 13,
+    "year": 2026,
+    "title": "2026 - Photo 3",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_3_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 14,
+    "year": 2026,
+    "title": "2026 - Photo 3",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_3_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 15,
+    "year": 2026,
+    "title": "2026 - Photo 4",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_4_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 16,
+    "year": 2026,
+    "title": "2026 - Photo 4",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_4_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 17,
+    "year": 2026,
+    "title": "2026 - Photo 5",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_5_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 18,
+    "year": 2026,
+    "title": "2026 - Photo 5",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_5_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 19,
+    "year": 2026,
+    "title": "2026 - Photo 6",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_6_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 20,
+    "year": 2026,
+    "title": "2026 - Photo 6",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_6_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 21,
+    "year": 2026,
+    "title": "2026 - Photo 7",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_7_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 22,
+    "year": 2026,
+    "title": "2026 - Photo 7",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_7_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 23,
+    "year": 2026,
+    "title": "2026 - Photo 8",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_8_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 24,
+    "year": 2026,
+    "title": "2026 - Photo 8",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_8_2026-12-29_13-32-22.jpg"
+  },
+  {
+    "id": 25,
+    "year": 2026,
+    "title": "2026 - Photo 9",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_9_2026-12-29_13-31-17.jpg"
+  },
+  {
+    "id": 26,
+    "year": 2026,
+    "title": "2026 - Photo 9",
+    "description": "Archived photograph.",
+    "location": "Command Archive",
+    "category": "Field Commands",
+    "image": "images/photo_9_2026-12-29_13-32-22.jpg"
   }
 ]

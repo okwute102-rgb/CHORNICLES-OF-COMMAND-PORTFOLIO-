@@ -1,4 +1,4 @@
-const PAGE_SIZE = 23; // 23 cards + 1 index card = 24 slots per page
+const PAGE_SIZE = 23;
 
 const CATEGORIES = [
   "All",
@@ -66,18 +66,27 @@ function matchesEra(year, era) {
   return year >= start && year <= end;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function applyFilters() {
   const q = state.search.trim().toLowerCase();
   filteredItems = archiveData.filter((item) => {
     const catOk = state.category === "All" || item.category === state.category;
-    const eraOk = matchesEra(item.year, state.era);
+    const eraOk = matchesEra(Number(item.year), state.era);
     const yearOk = Number(item.year) <= state.maxYear;
     const searchOk =
       !q ||
-      String(item.title  "").toLowerCase().includes(q) 
-      String(item.description  "").toLowerCase().includes(q) 
-      String(item.location  "").toLowerCase().includes(q) 
-      String(item.category  "").toLowerCase().includes(q) 
+      String(item.title || "").toLowerCase().includes(q) ||
+      String(item.description || "").toLowerCase().includes(q) ||
+      String(item.location || "").toLowerCase().includes(q) ||
+      String(item.category || "").toLowerCase().includes(q) ||
       String(item.year).includes(q);
     return catOk && eraOk && yearOk && searchOk;
   });
@@ -92,8 +101,8 @@ function syncControls() {
   });
   eraSummaryEl.textContent =
     state.era === "all"
-      ? All eras • Up to ${state.maxYear}
-      : Era ${state.era} • Up to ${state.maxYear};
+      ? `All eras • Up to ${state.maxYear}`
+      : `Era ${state.era} • Up to ${state.maxYear}`;
 }
 
 function buildIndexCard() {
@@ -104,17 +113,17 @@ function buildIndexCard() {
     const count =
       cat === "All"
         ? archiveData.length
-        : archiveData.filter((d) => d.category === cat).length;
-    return 
-      <button class="index-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}" type="button">
-        <span>${cat === "All" ? "All Portfolio" : cat}</span>
+        : archiveData.filter((dataItem) => dataItem.category === cat).length;
+    return `
+      <button class="index-btn ${state.category === cat ? "active" : ""}" data-cat="${escapeHtml(cat)}" type="button">
+        <span>${escapeHtml(cat === "All" ? "All Portfolio" : cat)}</span>
         <span>${count}</span>
       </button>
-    ;
+    `;
   }).join("");
 
   card.innerHTML = `
-<div>
+    <div>
       <h3>Command Portfolio Index</h3>
       <div class="index-list">${buttonsHtml}</div>
     </div>
@@ -125,7 +134,7 @@ function buildIndexCard() {
       </div>
       <input type="range" id="yearSlider" min="2010" max="2026" value="${state.maxYear}" />
     </div>
-  ;
+  `;
 
   card.querySelectorAll(".index-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -135,8 +144,8 @@ function buildIndexCard() {
     });
   });
 
-  card.querySelector("#yearSlider").addEventListener("input", (e) => {
-    state.maxYear = Number(e.target.value);
+  card.querySelector("#yearSlider").addEventListener("input", (event) => {
+    state.maxYear = Number(event.target.value);
     state.page = 1;
     render();
   });
@@ -167,18 +176,18 @@ function render() {
       const globalIndex = start + idx;
       const card = document.createElement("article");
       card.className = "photo-card";
-      card.innerHTML = 
+      card.innerHTML = `
         <div class="photo-wrap">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
-          <span class="year-badge">${item.year}</span>
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+          <span class="year-badge">${escapeHtml(item.year)}</span>
           <span class="zoom-hint" aria-hidden="true">&#128269;</span>
         </div>
         <div class="card-body">
-          <h3>${item.title}</h3>
-          <p>${item.description || ""}</p>
-          <div class="card-meta">${item.location || "Archive"} &bull; ${item.category}</div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description || "")}</p>
+          <div class="card-meta">${escapeHtml(item.location || "Archive")} &bull; ${escapeHtml(item.category)}</div>
         </div>
-      ;
+      `;
       card.addEventListener("click", () => openLightbox(globalIndex));
       gridEl.appendChild(card);
 
@@ -192,16 +201,17 @@ function render() {
     }
   }
 
-  pageInfoEl.textContent = Page ${state.page} of ${totalPages};
+  pageInfoEl.textContent = `Page ${state.page} of ${totalPages}`;
   prevPageBtn.disabled = state.page <= 1;
   nextPageBtn.disabled = state.page >= totalPages;
-  countEl.textContent = Showing ${pageItems.length} of ${filteredItems.length} filtered (${archiveData.length} total);
+  countEl.textContent = `Showing ${pageItems.length} of ${filteredItems.length} filtered (${archiveData.length} total)`;
 }
 
 function openLightbox(index) {
   currentLightboxIndex = index;
   updateLightbox();
   lightboxModal.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function updateLightbox() {
@@ -212,33 +222,36 @@ function updateLightbox() {
   img.alt = item.title;
   document.getElementById("lightboxTitle").textContent = item.title;
   document.getElementById("lightboxDesc").textContent = item.description || "";
-  document.getElementById("lightboxLocation").textContent = ${item.year} • ${item.location || "Archive"}`;
+  document.getElementById("lightboxLocation").textContent =
+    `${item.year} • ${item.location || "Archive"}`;
   document.getElementById("lightboxCategory").textContent = item.category;
 }
 
 function closeLightbox() {
   lightboxModal.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
 document.getElementById("prevPhotoBtn").addEventListener("click", () => {
   if (!filteredItems.length) return;
-  currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+  currentLightboxIndex =
+    (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
   updateLightbox();
 });
 document.getElementById("nextPhotoBtn").addEventListener("click", () => {
   if (!filteredItems.length) return;
   currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
-updateLightbox();
+  updateLightbox();
 });
-lightboxModal.addEventListener("click", (e) => {
-  if (e.target === lightboxModal) closeLightbox();
+lightboxModal.addEventListener("click", (event) => {
+  if (event.target === lightboxModal) closeLightbox();
 });
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", (event) => {
   if (!lightboxModal.classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") document.getElementById("prevPhotoBtn").click();
-  if (e.key === "ArrowRight") document.getElementById("nextPhotoBtn").click();
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") document.getElementById("prevPhotoBtn").click();
+  if (event.key === "ArrowRight") document.getElementById("nextPhotoBtn").click();
 });
 
 document.querySelectorAll("#navFilters .nav-btn").forEach((btn) => {
@@ -257,8 +270,8 @@ document.querySelectorAll("#timelineEras .timeline-step").forEach((btn) => {
   });
 });
 
-searchInput.addEventListener("input", (e) => {
-  state.search = e.target.value;
+searchInput.addEventListener("input", (event) => {
+  state.search = event.target.value;
   state.page = 1;
   render();
 });
@@ -291,12 +304,16 @@ document.getElementById("resetFiltersBtn").addEventListener("click", () => {
 });
 
 document.getElementById("exportJsonBtn").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(archiveData, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify(archiveData, null, 2)], {
+    type: "application/json"
+  });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "photos.json";
-  a.click();
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "photos.json";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
   URL.revokeObjectURL(url);
 });
 

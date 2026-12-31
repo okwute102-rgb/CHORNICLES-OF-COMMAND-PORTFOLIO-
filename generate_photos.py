@@ -37,7 +37,8 @@ def detect_category(filename: str) -> str:
 
 
 def make_title(stem: str, year: int) -> str:
-    cleaned = re.sub(r"[-_]+", " ", stem)
+    cleaned = re.sub(r"(?:19|20)\d{2}[-_]\d{2}[-_]\d{2}[_-]\d{2}[-_]\d{2}[-_]\d{2}", "", stem)
+    cleaned = re.sub(r"[-_]+", " ", cleaned)
     cleaned = re.sub(r"\b(19\d{2}|20\d{2})\b", "", cleaned).strip()
     cleaned = re.sub(r"\s+", " ", cleaned)
     if not cleaned:
@@ -85,5 +86,5 @@ def main():
     print(f"Generated {OUTPUT_FILE} with {len(entries)} photo(s).")
 
 
-if name == "main":
+if __name__ == "__main__":
     main()
