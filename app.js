@@ -319,7 +319,7 @@ document.getElementById("exportJsonBtn").addEventListener("click", () => {
 
 async function init() {
   try {
-    const res = await fetch("photos.json", { cache: "no-store" });
+    const res = await fetch("photos.json?v=316ed51", { cache: "no-store" });
     if (!res.ok) throw new Error("No photos.json");
     const data = await res.json();
     archiveData = Array.isArray(data) ? data : FALLBACK_DATA;
